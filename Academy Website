@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Pilot Academy | Year 5 & 6 Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --space-dark: #0f172a;
+            --pilot-blue: #38bdf8;
+            --safety-orange: #fb923c;
+            --respect-purple: #c084fc;
+            --success-green: #4ade80;
+            --alert-red: #ef4444;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--space-dark);
+            color: white;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'League Spartan', sans-serif;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 15px var(--pilot-blue);
+        }
+        /* Infographic Animations */
+        .info-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, opacity 0.3s ease;
+            opacity: 0;
+        }
+        .info-panel.active {
+            max-height: 600px;
+            opacity: 1;
+            margin-top: 1.5rem;
+        }
+        .pillar-icon {
+            transition: transform 0.3s ease;
+        }
+        .active .pillar-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        /* Speedbump Scenario Styling */
+        .scenario-box {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+        .scenario-box.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .bump-btn.active {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--alert-red);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Mindmap SVG Connectors */
+        .mindmap-node {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+        }
+        .mindmap-node:hover ~ .center-anchor .core-btn {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.4);
+        }
+
+        /* Modal Styling */
+        #handbook-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        #handbook-modal.active {
+            display: flex;
+        }
+
+        /* PRINT STYLES - Crucial for the "Actual Handout" feel */
+        @media print {
+            body { background: white !important; color: black !important; }
+            nav, footer, section:not(#mission-hub), .no-print, #handbook-modal { display: none !important; }
+            #handbook-modal.active { display: block !important; position: static !important; background: white !important; padding: 0 !important; }
+            #printable-area { 
+                box-shadow: none !important; 
+                border: 2px solid #eee !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                visibility: visible !important;
+            }
+            #printable-area * { visibility: visible !important; }
+            .bg-blue-600 { background-color: #2563eb !important; -webkit-print-color-adjust: exact; }
+            .bg-slate-50 { background-color: #f8fafc !important; -webkit-print-color-adjust: exact; }
+            .text-white { color: white !important; }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass px-6 py-4 flex justify-between items-center no-print">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl">🚀</span>
+            <span class="font-bold text-xl tracking-tight">DIGITAL PILOT ACADEMY</span>
+        </div>
+        <div class="hidden md:flex gap-6 text-sm font-semibold uppercase tracking-wider">
+            <a href="#mission" class="hover:text-blue-400 transition">Our Mission</a>
+            <a href="#pillars" class="hover:text-blue-400 transition">The 3 Pillars</a>
+            <a href="#think" class="hover:text-blue-400 transition">T.H.I.N.K.</a>
+            <a href="#emergency" class="hover:text-blue-400 transition text-orange-400">Emergency</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-20 hero-gradient no-print">
+        <div class="max-w-4xl">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">Soar Safely in Your <span class="text-blue-400">Digital Learning Environment</span></h1>
+            <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto">
+                Welcome, Year 5 & 6 Pilots! In our DLE (Google Classroom, Teams, or Seesaw), you are the captain of your digital journey. Ready for takeoff?
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#pillars" class="bg-blue-500 hover:bg-blue-600 px-8 py-4 rounded-full font-bold text-lg btn-glow transition shadow-lg shadow-blue-500/20">Begin Mission Training</a>
+                <a href="#emergency" class="border border-white/20 hover:bg-white/10 px-8 py-4 rounded-full font-bold text-lg transition">I Need Help Now</a>
+            </div>
+        </div>
+        <div class="mt-16 animate-bounce opacity-50">
+            <p class="text-sm uppercase tracking-widest text-blue-300">Scroll to explore</p>
+            <span class="text-2xl text-blue-300">↓</span>
+        </div>
+    </section>
+
+    <!-- Mission Module -->
+    <section id="mission" class="py-24 px-6 max-w-5xl mx-auto no-print">
+        <div class="glass p-8 md:p-12 rounded-3xl border-l-4 border-blue-400 shadow-2xl">
+            <h2 class="text-3xl font-bold mb-6">What is a DLE?</h2>
+            <p class="text-lg text-slate-300 leading-relaxed mb-6">
+                A <strong>Digital Learning Environment (DLE)</strong> is your online classroom. It's where you collaborate on projects, share your best work, and chat with your classmates. Just like our physical classroom in Australia, we need to keep it tidy, friendly, and safe for everyone!
+            </p>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+                    <h3 class="font-bold text-blue-400 mb-2 flex items-center gap-2">🏫 The Classroom Rule</h3>
+                    <p class="text-sm text-slate-400 italic">"If you wouldn't do it in front of your teacher, don't do it in the DLE."</p>
+                </div>
+                <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+                    <h3 class="font-bold text-blue-400 mb-2 flex items-center gap-2">🌳 The Playground Rule</h3>
+                    <p class="text-sm text-slate-400 italic">"Respect others' space and work just like you would on the school oval."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The 3 Pillars -->
+    <section id="pillars" class="py-24 px-6 bg-slate-900/50 overflow-hidden no-print">
+        <div class="max-w-6xl mx-auto text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4 tracking-tight">The Digital Pilot Code</h2>
+            <p class="text-slate-400">Click each module below to expand your mission intel.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <!-- Content here same as previous versions... -->
+             <!-- Pillar 1: SAFE -->
+             <div class="group cursor-pointer" onclick="togglePillar('safe-panel', this)">
+                <div class="glass p-8 rounded-3xl card-hover border-t-4 border-orange-400 relative overflow-hidden h-full flex flex-col items-center">
+                    <div class="pillar-icon text-6xl mb-6 filter drop-shadow-[0_0_15px_rgba(251,146,60,0.4)]">🛡️</div>
+                    <h3 class="text-3xl font-bold mb-2 text-white">BE SAFE</h3>
+                    <p class="text-orange-400 text-sm font-bold uppercase tracking-widest mb-4">Security Level: High</p>
+                    <span class="text-xs bg-orange-400/20 text-orange-300 px-3 py-1 rounded-full animate-pulse">Click to Expand</span>
+                    <div id="safe-panel" class="info-panel text-left w-full space-y-6">
+                        <div class="border-t border-white/10 pt-4">
+                            <div class="flex items-start gap-3 mb-4">
+                                <div class="bg-orange-400 text-slate-900 p-1 rounded font-bold text-xs mt-1">01</div>
+                                <div>
+                                    <p class="font-bold text-orange-200">Guard Your Key</p>
+                                    <p class="text-sm text-slate-400">Passwords are like underwear: keep them private, don't share them.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Pillar 2: RESPECTFUL -->
+            <div class="group cursor-pointer" onclick="togglePillar('respect-panel', this)">
+                <div class="glass p-8 rounded-3xl card-hover border-t-4 border-purple-400 relative overflow-hidden h-full flex flex-col items-center">
+                    <div class="pillar-icon text-6xl mb-6 filter drop-shadow-[0_0_15px_rgba(192,132,252,0.4)]">🤝</div>
+                    <h3 class="text-3xl font-bold mb-2 text-white">BE RESPECTFUL</h3>
+                    <p class="text-purple-400 text-sm font-bold uppercase tracking-widest mb-4">Community Level: First Class</p>
+                    <span class="text-xs bg-purple-400/20 text-purple-300 px-3 py-1 rounded-full animate-pulse">Click to Expand</span>
+                    <div id="respect-panel" class="info-panel text-left w-full space-y-6">
+                        <div class="border-t border-white/10 pt-4">
+                            <div class="flex items-start gap-3 mb-4">
+                                <div class="bg-purple-400 text-slate-900 p-1 rounded font-bold text-xs mt-1">01</div>
+                                <div><p class="font-bold text-purple-200">Positive Vibes Only</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Pillar 3: RESPONSIBLE -->
+            <div class="group cursor-pointer" onclick="togglePillar('resp-panel', this)">
+                <div class="glass p-8 rounded-3xl card-hover border-t-4 border-green-400 relative overflow-hidden h-full flex flex-col items-center">
+                    <div class="pillar-icon text-6xl mb-6 filter drop-shadow-[0_0_15px_rgba(74,222,128,0.4)]">⚙️</div>
+                    <h3 class="text-3xl font-bold mb-2 text-white">BE RESPONSIBLE</h3>
+                    <p class="text-green-400 text-sm font-bold uppercase tracking-widest mb-4">Skill Level: Master Pilot</p>
+                    <span class="text-xs bg-green-400/20 text-green-300 px-3 py-1 rounded-full animate-pulse">Click to Expand</span>
+                    <div id="resp-panel" class="info-panel text-left w-full space-y-6">
+                        <div class="border-t border-white/10 pt-4">
+                            <div class="flex items-start gap-3 mb-4">
+                                <div class="bg-green-400 text-slate-900 p-1 rounded font-bold text-xs mt-1">01</div>
+                                <div><p class="font-bold text-green-200">The Fact Filter</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- T.H.I.N.K Section -->
+    <section id="think" class="py-24 px-6 no-print">
+        <div class="max-w-4xl mx-auto glass p-10 rounded-3xl text-center border border-white/10 shadow-2xl">
+            <h2 class="text-4xl font-bold mb-8">The T.H.I.N.K. Post Check</h2>
+            <div class="grid grid-cols-1 gap-4 max-w-md mx-auto">
+                <button onclick="toggleThink(this)" class="p-5 rounded-2xl border border-white/10 hover:bg-white/5 transition flex items-center justify-between group bg-slate-800/40"><span class="text-xl font-bold"><span class="text-blue-400 text-2xl">T</span> — Is it True?</span><span class="opacity-0 group-[.checked]:opacity-100 text-green-400 text-2xl">✔</span></button>
+                <button onclick="toggleThink(this)" class="p-5 rounded-2xl border border-white/10 hover:bg-white/5 transition flex items-center justify-between group bg-slate-800/40"><span class="text-xl font-bold"><span class="text-blue-400 text-2xl">H</span> — Is it Helpful?</span><span class="opacity-0 group-[.checked]:opacity-100 text-green-400 text-2xl">✔</span></button>
+                <button onclick="toggleThink(this)" class="p-5 rounded-2xl border border-white/10 hover:bg-white/5 transition flex items-center justify-between group bg-slate-800/40"><span class="text-xl font-bold"><span class="text-blue-400 text-2xl">I</span> — Is it Inspiring?</span><span class="opacity-0 group-[.checked]:opacity-100 text-green-400 text-2xl">✔</span></button>
+                <button onclick="toggleThink(this)" class="p-5 rounded-2xl border border-white/10 hover:bg-white/5 transition flex items-center justify-between group bg-slate-800/40"><span class="text-xl font-bold"><span class="text-blue-400 text-2xl">N</span> — Is it Necessary?</span><span class="opacity-0 group-[.checked]:opacity-100 text-green-400 text-2xl">✔</span></button>
+                <button onclick="toggleThink(this)" class="p-5 rounded-2xl border border-white/10 hover:bg-white/5 transition flex items-center justify-between group bg-slate-800/40"><span class="text-xl font-bold"><span class="text-blue-400 text-2xl">K</span> — Is it Kind?</span><span class="opacity-0 group-[.checked]:opacity-100 text-green-400 text-2xl">✔</span></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Protocol -->
+    <section id="emergency" class="py-24 px-6 bg-red-950/20 no-print">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-6">Hit a Digital Speedbump?</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+                <button onclick="showScenario('stop', this)" class="bump-btn p-6 rounded-2xl bg-slate-900 border border-red-500/30 active">🛑 STOP</button>
+                <button onclick="showScenario('screenshot', this)" class="bump-btn p-6 rounded-2xl bg-slate-900 border border-red-500/30">📸 SCREENSHOT</button>
+                <button onclick="showScenario('talk', this)" class="bump-btn p-6 rounded-2xl bg-slate-900 border border-red-500/30">🗣️ TALK</button>
+                <button onclick="showScenario('block', this)" class="bump-btn p-6 rounded-2xl bg-slate-900 border border-red-500/30">🚫 BLOCK</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Control Hub / Mindmap -->
+    <section id="mission-hub" class="py-24 px-6 bg-slate-900/30">
+        <div class="max-w-6xl mx-auto no-print">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Mission Control Hub</h2>
+                <p class="text-slate-400 italic">Access your official pilot handout below.</p>
+            </div>
+            
+            <div class="relative flex justify-center items-center py-20 min-h-[400px]">
+                <div class="center-anchor relative z-20">
+                    <button onclick="toggleHandbook()" class="group relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-blue-500/20 rounded-full animate-ping"></div>
+                        <div class="core-btn relative glass bg-slate-900 border-2 border-blue-400 p-12 rounded-full shadow-2xl transition-all duration-500 flex flex-col items-center hover:scale-105">
+                            <span class="text-5xl mb-2">📜</span>
+                            <span class="text-sm font-bold uppercase tracking-widest text-center text-blue-300">Take Home<br>Intel Sheet</span>
+                            <div class="mt-4 text-[10px] bg-blue-500/20 px-3 py-1 rounded text-blue-200 animate-pulse font-bold">CLICK TO OPEN HANDOUT</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Handbook Modal (The Actual Handout) -->
+        <div id="handbook-modal" onclick="if(event.target===this) toggleHandbook()">
+            <div class="bg-white text-slate-900 w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl" id="printable-area">
+                <div class="bg-blue-600 p-8 text-white flex justify-between items-start">
+                    <div>
+                        <h2 class="text-3xl font-bold">Pilot Take-Home Kit</h2>
+                        <p class="text-blue-100 italic">Mission: Digital Citizenship Excellence</p>
+                    </div>
+                    <button onclick="toggleHandbook()" class="no-print bg-white/20 hover:bg-white/30 p-2 rounded-full transition">✕</button>
+                </div>
+                
+                <div class="p-10 space-y-8">
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-blue-600 font-bold border-b-2 border-blue-100 mb-3 uppercase tracking-wider text-sm">The Pilot Code</h4>
+                            <ul class="text-xs space-y-2">
+                                <li>🛡️ <strong>SAFE:</strong> Passwords stay private like underwear.</li>
+                                <li>🤝 <strong>RESPECTFUL:</strong> Use kind emojis and tone.</li>
+                                <li>⚙️ <strong>RESPONSIBLE:</strong> Fact check before sharing.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-red-600 font-bold border-b-2 border-red-100 mb-3 uppercase tracking-wider text-sm">Emergency Protocol</h4>
+                            <ul class="text-xs space-y-2">
+                                <li>🛑 <strong>STOP:</strong> Close the tab if it feels wrong.</li>
+                                <li>📸 <strong>SCREENSHOT:</strong> Capture evidence.</li>
+                                <li>🗣️ <strong>TALK:</strong> Report to an adult pilot.</li>
+                                <li>🚫 <strong>BLOCK:</strong> Mute or block the problem.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                        <h4 class="text-center font-bold mb-4 text-blue-800">T.H.I.N.K. Post-Check</h4>
+                        <div class="flex justify-around text-center">
+                            <div><p class="text-xl font-bold text-blue-500">T</p><p class="text-[8px] uppercase">True</p></div>
+                            <div><p class="text-xl font-bold text-blue-500">H</p><p class="text-[8px] uppercase">Helpful</p></div>
+                            <div><p class="text-xl font-bold text-blue-500">I</p><p class="text-[8px] uppercase">Inspiring</p></div>
+                            <div><p class="text-xl font-bold text-blue-500">N</p><p class="text-[8px] uppercase">Necessary</p></div>
+                            <div><p class="text-xl font-bold text-blue-500">K</p><p class="text-[8px] uppercase">Kind</p></div>
+                        </div>
+                    </div>
+
+                    <div class="text-center no-print">
+                        <p class="text-xs text-slate-400 mb-4">Click below to generate your actual physical handout for class.</p>
+                        <button onclick="window.print()" class="bg-blue-600 text-white px-10 py-4 rounded-full font-bold hover:bg-blue-700 transition shadow-lg flex items-center gap-2 mx-auto">
+                            🖨️ Print My Official Handout
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-slate-100 p-4 text-center text-[10px] text-slate-400 italic">
+                    Presented by the Digital Pilot Academy. &copy; 2024.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 px-6 border-t border-white/10 text-center text-slate-500 text-sm bg-slate-950/50 no-print">
+        <div class="max-w-4xl mx-auto">
+            <p class="mb-4 font-semibold text-slate-400 uppercase tracking-widest text-xs">Resources for Pilots</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://www.esafety.gov.au/kids" target="_blank" class="bg-blue-500/10 border border-blue-500/30 px-4 py-2 rounded-lg hover:text-blue-400 transition">🇦🇺 eSafety Kids</a>
+                <a href="https://beinternetawesome.withgoogle.com/en_us" target="_blank" class="bg-blue-500/10 border border-blue-500/30 px-4 py-2 rounded-lg hover:text-blue-400 transition">🌐 Google Be Internet Awesome</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function togglePillar(id, wrapper) {
+            const panel = document.getElementById(id);
+            const isActive = panel.classList.contains('active');
+            document.querySelectorAll('.info-panel').forEach(p => p.classList.remove('active'));
+            if (!isActive) panel.classList.add('active');
+        }
+
+        function showScenario(type, btn) {
+            document.querySelectorAll('.bump-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.scenario-box').forEach(box => box.classList.remove('active'));
+            document.getElementById('scenario-' + type).classList.add('active');
+        }
+
+        function toggleThink(btn) {
+            btn.classList.toggle('checked');
+            btn.classList.toggle('bg-green-500/20');
+        }
+
+        function toggleHandbook() {
+            document.getElementById('handbook-modal').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
